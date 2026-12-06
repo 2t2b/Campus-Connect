@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import ItemCard from "../components/ItemCard";
 import { api } from "../lib/api";
-import { useAuth } from "../components/AuthContext";
+import { useAuth } from "../context/AuthContext";
 
 function Browse() {
   const [searchParams] = useSearchParams();
   const { user, openLogin } = useAuth();
+
+  // Stores the values selected in the search and filter fields
   const [filters, setFilters] = useState({
     search: "",
     type: "",
@@ -17,12 +19,14 @@ function Browse() {
     date_to: "",
   });
 
+  // Stores items, categories, and locations retrieved from the database and tracks loading status and error messages
   const [items, setItems] = useState([]);
   const [categories, setCategories] = useState([]);
   const [locations, setLocations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Gets the item type from the URL and applies it as a filter
   useEffect(() => {
     const urlType = searchParams.get("type") || "";
     setFilters((prev) => ({
@@ -31,13 +35,7 @@ function Browse() {
     }));
   }, [searchParams]);
 
-  useEffect(() => {
-    api
-      .getCategories()
-      .then((result) => setCategories(result.categories))
-      .catch((err) => setError(err.message));
-  });
-
+  // Fetches categories and locations when the page loads
   useEffect(() => {
     api
       .getCategories()
@@ -50,6 +48,7 @@ function Browse() {
       .catch((err) => setError(err.message));
   }, []);
 
+  // Fetches items whenever the selected filters change waits before sending the search request
   useEffect(() => {
     const timer = setTimeout(() => {
       api
@@ -58,14 +57,15 @@ function Browse() {
           setItems(result.items);
           setError("");
         })
-
         .catch((err) => setError(err.message))
         .finally(() => setLoading(false));
     }, 250);
 
+    // Cancels the previous timer if the filters change
     return () => clearTimeout(timer);
   }, [filters]);
 
+  // Updates the filter based on the name of the changed input
   const handleChange = (event) => {
     setFilters({
       ...filters,
@@ -86,6 +86,7 @@ function Browse() {
         </p>
 
         <div className="flex flex-wrap gap-3 mt-5">
+          {/* Shows report links for logged-in users and login buttons for guests */}
           {user ? (
             <>
               <Link
@@ -123,6 +124,7 @@ function Browse() {
       </section>
 
       <div className="grid gap-6 md:grid-cols-[350px_1fr] items-start">
+        {/* Sidebar containing the search and filter options */}
         <aside className="panel p-4 md:sticky md:top-20 bg-white space-y-4 rounded-xl shadow-sm">
           <div className="field flex flex-col gap-1">
             <label className="text-sm font-semibold text-gray-700">
@@ -163,6 +165,7 @@ function Browse() {
             >
               <option value="">All categories</option>
 
+              {/* Creates an option for each category retrieved from the database */}
               {categories.map((category) => (
                 <option key={category.category_id} value={category.category_id}>
                   {category.name}
@@ -183,6 +186,7 @@ function Browse() {
             >
               <option value="">All locations</option>
 
+              {/* Creates an option for each location retrieved from the database */}
               {locations.map((location) => (
                 <option key={location.location_id} value={location.location_id}>
                   {location.name}
@@ -190,6 +194,7 @@ function Browse() {
               ))}
             </select>
           </div>
+
           <div className="field">
             <label className="text-sm font-semibold text-gray-700">
               Others / Specify location
@@ -203,6 +208,7 @@ function Browse() {
             />
           </div>
 
+          {/* Date range filters */}
           <div className="grid grid-cols-2 gap-3">
             <div className="field">
               <label className="text-sm font-semibold text-gray-700">
@@ -229,6 +235,7 @@ function Browse() {
             </div>
           </div>
 
+          {/* Resets all filters to their default values */}
           <button
             onClick={() =>
               setFilters({
@@ -247,6 +254,7 @@ function Browse() {
           </button>
         </aside>
 
+        {/* Displays the filtered item results */}
         <section>
           <h2 className="mb-5 text-2xl font-bold text-[#29264a]">
             {filters.type === "found"
@@ -255,14 +263,18 @@ function Browse() {
                 ? "Lost Items"
                 : "Lost and Found Items"}
           </h2>
+
+          {/* Displays error message if the request fails */}
           {error && (
             <p className="alert-error mb-4 rounded-lg border border-red-300/80 bg-red-50/80 px-4 py-3 text-sm text-red-900">
               {error}
             </p>
           )}
 
+          {/* Displays loading message while items are being fetched */}
           {loading && <p className="text-center py-10">Loading items...</p>}
 
+          {/* Displays message when no items match the selected filters */}
           {!loading && !error && items.length === 0 && (
             <p className="py-10 text-center text-gray-500 text-sm">
               No items match these filters. Try a wider search, or report the
@@ -270,6 +282,7 @@ function Browse() {
             </p>
           )}
 
+          {/* Creates ItemCard for every item returned by the API */}
           <div className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-4">
             {items.map((item) => (
               <ItemCard key={item.item_id} item={item} />

@@ -26,6 +26,7 @@ function ReportItem() {
 
   const isLost = form.type === "lost";
 
+  // Loads the available categories and locations when the page opens
   useEffect(() => {
     Promise.all([api.getCategories(), api.getLocations()])
       .then(([catRes, locRes]) => {
@@ -35,6 +36,7 @@ function ReportItem() {
       .catch((err) => setError(err.message));
   }, []);
 
+  // Updates the form field based on the input's name
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -45,14 +47,19 @@ function ReportItem() {
     setFieldErrors({});
     setSaving(true);
 
+    // FormData allows the report to include both text fields and an uploaded photo
     const formData = new FormData();
     Object.entries(form).forEach(([key, val]) =>
       formData.append(key, val.trim()),
     );
+
     if (photo) formData.append("photo", photo);
+
+    // Links a found-item report to the original lost-item report, if provided
     if (lostItemId) {
       formData.append("related_item_id", lostItemId);
     }
+
     try {
       const result = await api.addItem(formData);
       navigate(`/items/${result.item_id}`);

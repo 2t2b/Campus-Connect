@@ -1,4 +1,3 @@
-
 import express from "express";
 import { pool } from "../config/db.js";
 import { requireLogin } from "../middleware/authMiddleware.js";
@@ -167,14 +166,14 @@ router.post("/", requireLogin, upload.single("photo"), async (req, res) => {
   if (relatedItemId) {
     const [rows] = await pool.query(
       "SELECT item_id, user_id FROM items WHERE item_id = ? AND type = 'lost' AND status = 'open'",
-      [relatedItemId]
+      [relatedItemId],
     );
 
     if (!rows.length) {
       if (req.file) deleteFile(req.file.filename);
       return res.status(400).json({
         success: false,
-        message: "The linked lost item is no longer available."
+        message: "The linked lost item is no longer available.",
       });
     }
 
@@ -231,11 +230,12 @@ router.post("/", requireLogin, upload.single("photo"), async (req, res) => {
       item.type === "found"
     ) {
       await pool.query(
-        "INSERT INTO notifications (user_id, message) VALUES (?, ?)",
+        "INSERT INTO notifications (user_id, message, item_id) VALUES (?, ?, ?)",
         [
           lostItem.user_id,
-          `Someone reported a found item related to your lost item: ${item.title}.`
-        ]
+          `Someone reported a found item related to your lost item: ${item.title}.`,
+          result.insertId,
+        ],
       );
     }
 
@@ -262,12 +262,10 @@ router.patch("/:id/status", requireLogin, async (req, res) => {
   if (!item)
     return res.status(404).json({ success: false, message: "Item not found." });
   if (item.user_id !== me.id && me.role !== "admin") {
-    return res
-      .status(403)
-      .json({
-        success: false,
-        message: "You can only update your own reports.",
-      });
+    return res.status(403).json({
+      success: false,
+      message: "You can only update your own reports.",
+    });
   }
   if (!STATUSES.includes(status)) {
     return res.status(400).json({ success: false, message: "Invalid status." });
@@ -354,12 +352,10 @@ router.delete("/:id", requireLogin, async (req, res) => {
   if (!item)
     return res.status(404).json({ success: false, message: "Item not found." });
   if (item.user_id !== me.id && me.role !== "admin") {
-    return res
-      .status(403)
-      .json({
-        success: false,
-        message: "You can only delete your own reports.",
-      });
+    return res.status(403).json({
+      success: false,
+      message: "You can only delete your own reports.",
+    });
   }
 
   await pool.query("DELETE FROM items WHERE item_id = ?", [item.item_id]);

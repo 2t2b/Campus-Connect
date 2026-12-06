@@ -4,6 +4,7 @@ import ReportsTab from "../components/admin/ReportsTab";
 import ListsTab from "../components/admin/ListsTab";
 
 function Admin() {
+  // Stores the currently selected dashboard tab
   const [tab, setTab] = useState("claims");
 
   return (
@@ -17,8 +18,10 @@ function Admin() {
           Verify claims and keep reports, categories, and locations in order.
         </p>
 
+        {/* Tab buttons for switching between dashboard sections */}
         <div className="mb-6 mt-4 flex flex-wrap gap-1 border-b border-gray-300">
           <button
+            // Changes the active tab to claims
             onClick={() => setTab("claims")}
             className={`border-b-[3px] px-4 py-2.5 font-semibold ${
               tab === "claims"
@@ -30,6 +33,7 @@ function Admin() {
           </button>
 
           <button
+            // Changes the active tab to reports
             onClick={() => setTab("reports")}
             className={`border-b-[3px] px-4 py-2.5 font-semibold ${
               tab === "reports"
@@ -41,6 +45,7 @@ function Admin() {
           </button>
 
           <button
+            // Changes the active tab to categories and locations
             onClick={() => setTab("lists")}
             className={`border-b-[3px] px-4 py-2.5 font-semibold ${
               tab === "lists"
@@ -52,6 +57,7 @@ function Admin() {
           </button>
         </div>
 
+        {/* Displays only the component that matches the selected tab */}
         {tab === "claims" && <ClaimsTab />}
         {tab === "reports" && <ReportsTab />}
         {tab === "lists" && <ListsTab />}

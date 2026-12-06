@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { api } from "../lib/api";
 
 function NotificationBell() {
   const [notifications, setNotifications] = useState([]);
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
 
   const unreadCount = notifications.filter(
     (notification) => !notification.is_read,
@@ -38,6 +40,16 @@ function NotificationBell() {
     }
   };
 
+  // Marks the notification as read and opens its related item
+  const handleNotificationClick = async (notification) => {
+    await markAsRead(notification.notification_id);
+    setOpen(false);
+
+    if (notification.item_id) {
+      navigate(`/items/${notification.item_id}`);
+    }
+  };
+
   return (
     <div className="relative">
       <button
@@ -45,7 +57,7 @@ function NotificationBell() {
         onClick={() => setOpen(!open)}
         className="relative flex size-10 items-center justify-center rounded-full text-slate-300"
       >
-        <span className="flex size-10 items-center justify-center rounded-full bg-black/20 hover:bg-white/20  text-lg transition-colors duration-15 0">
+        <span className="flex size-10 items-center justify-center rounded-full bg-black/20 hover:bg-white/20 text-lg transition-colors duration-150">
           🔔
         </span>
 
@@ -68,12 +80,13 @@ function NotificationBell() {
                 <button
                   key={notification.notification_id}
                   type="button"
-                  onClick={() => markAsRead(notification.notification_id)}
-                  className={`w-full rounded-md p-2 text-left text-sm ${
+                  onClick={() => handleNotificationClick(notification)}
+                  className={`w-full rounded-md p-2 text-left text-sm hover:bg-gray-100 ${
                     notification.is_read ? "bg-gray-50" : "bg-amber-50"
                   }`}
                 >
                   {notification.message}
+
                   <p className="mt-1 text-xs text-gray-400">
                     {new Date(notification.created_at).toLocaleString()}
                   </p>

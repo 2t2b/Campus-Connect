@@ -10,7 +10,7 @@ import MyActivity from "./pages/MyActivity";
 import Admin from "./pages/Admin";
 import Register from "./pages/Register";
 import NotFoundPage from "./pages/NotFoundPage";
-import { useAuth } from "./components/AuthContext";
+import { useAuth } from "./context/AuthContext";
 
 function ProtectedRoute({ children, adminOnly }) {
     const { user, loading } = useAuth();

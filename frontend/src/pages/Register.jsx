@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { useAuth } from "../components/AuthContext";
+import { useAuth } from "../context/AuthContext";
 
 function Register() {
   const { user, loading: authLoading, register, openLogin } = useAuth();
@@ -14,10 +14,12 @@ function Register() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
+  // Redirects users who are already logged in
   if (!authLoading && user) {
     return <Navigate to="/" replace />;
   }
 
+  // Handles registration and displays any errors returned by the server
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");

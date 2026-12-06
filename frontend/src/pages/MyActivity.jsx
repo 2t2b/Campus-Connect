@@ -11,6 +11,7 @@ function MyActivity() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Fetches the user's reports and claims at the same time
   const loadActivity = async () => {
     try {
       const [itemResult, claimResult] = await Promise.all([
@@ -31,6 +32,7 @@ function MyActivity() {
     loadActivity();
   }, []);
 
+  // Cancels a pending claim and refreshes the activity list
   const handleCancel = async (id) => {
     setError("");
 
@@ -83,7 +85,6 @@ function MyActivity() {
         </p>
       )}
 
-      {/* My Reports */}
       {tab === "reports" &&
         (items.length === 0 ? (
           <p className="py-10 text-center text-gray-500">
@@ -103,7 +104,6 @@ function MyActivity() {
           </div>
         ))}
 
-      {/* My Claims */}
       {tab === "claims" &&
         (claims.length === 0 ? (
           <p className="py-10 text-center text-gray-500">

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import StatusBadge from "../components/StatusBadge";
 import { api, assetUrl, formatDate } from "../lib/api";
-import { useAuth } from "../components/AuthContext";
+import { useAuth } from "../context/AuthContext";
 
 function ItemDetail() {
   const { id } = useParams();
@@ -16,6 +16,7 @@ function ItemDetail() {
   const [claimError, setClaimError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  // Retrieves the item details from the database using its ID
   const loadItem = async () => {
     try {
       const result = await api.getItem(id);
@@ -32,6 +33,7 @@ function ItemDetail() {
     loadItem();
   }, [id, user?.id]);
 
+  // Submits the claim and reloads the item to display its updated claim status
   const handleClaim = async (event) => {
     event.preventDefault();
     setClaimError("");
@@ -48,6 +50,7 @@ function ItemDetail() {
     setSubmitting(false);
   };
 
+  // Updates the item's status and refreshes its details
   const handleStatus = async (status) => {
     setError("");
 
@@ -59,6 +62,7 @@ function ItemDetail() {
     }
   };
 
+  // Asks for confirmation before permanently deleting the report
   const handleDelete = async () => {
     if (!window.confirm("Delete this report? This cannot be undone.")) {
       return;
@@ -88,6 +92,7 @@ function ItemDetail() {
     );
   }
 
+  // Determines who can claim, manage, or update the item
   const isLost = item.type === "lost";
   const isOwner = user && user.id === item.user_id;
   const canManage = isOwner || (user && user.role === "admin");
@@ -323,7 +328,6 @@ function ItemDetail() {
         )}
       </div>
     </article>
-    // {/* </div> */}
   );
 }
 

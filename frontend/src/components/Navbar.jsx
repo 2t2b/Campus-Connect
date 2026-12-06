@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import Login from "../pages/Login";
-import { useAuth } from "../components/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import NotificationBell from "./NotificationBell";
 
 function Navbar() {

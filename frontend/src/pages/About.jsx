@@ -37,6 +37,7 @@ const audiences = [
 export default function About() {
   return (
     <main className="mx-auto max-w-[1008px] px-5 pb-16 pt-7 font-sans leading-relaxed text-[#26214f]">
+
       <section className="rounded-3xl bg-gradient-to-br from-[#f4f1ff] to-[#dfe3ff] px-6 py-8 sm:px-11 sm:py-12">
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
           About CampusConnect
@@ -74,11 +75,13 @@ export default function About() {
         </aside>
       </section>
 
+      {/* Displays each step by looping through the steps array */}
       <section className="mt-14">
         <h2 className="mb-4 text-2xl font-bold">How it works</h2>
         <ol className="grid gap-5">
           {steps.map((step, i) => (
             <li key={step.title} className="flex items-start gap-4">
+              {/* Displays the step number automatically */}
               <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-[#8b0000] font-bold text-white">
                 {i + 1}
               </span>
@@ -91,6 +94,7 @@ export default function About() {
         </ol>
       </section>
 
+      {/* Displays the intended users by looping through the audiences array */}
       <section className="mt-14">
         <h2 className="mb-4 text-2xl font-bold">Who it's for</h2>
         <div className="grid gap-5 md:grid-cols-3">
@@ -106,6 +110,7 @@ export default function About() {
         </div>
       </section>
 
+      {/* Final section with links to browse and report items */}
       <section className="mt-16 rounded-3xl bg-[#26214f] px-6 py-8 text-white sm:px-11 sm:py-10">
         <h2 className="mb-2 text-2xl font-bold">Lost or found something?</h2>
         <p className="text-[#d6d8f0]">

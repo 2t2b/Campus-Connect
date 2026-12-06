@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
-import { useAuth } from "../components/AuthContext";
+import { useAuth } from "../context/AuthContext";
 
 function Home() {
   // Get the logged-in user and login function
   const { user, openLogin } = useAuth();
 
-  // Steps displayed in the "How it works" section
   const steps = [
     {
       title: "Report it",
@@ -31,7 +30,6 @@ function Home() {
 
   return (
     <>
-      {/* Main homepage banner  */}
       <section className="mx-auto w-[90%] max-w-[1120px] mt-8 rounded-3xl bg-gradient-to-br from-[#f3f1ff] to-[#dfe3ff] px-6 py-14 md:px-12 md:py-20">
         <div className="max-w-2xl">
           <h1 className="text-4xl font-extrabold tracking-tight text-[#24213f] md:text-5xl">
@@ -78,7 +76,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Explain how users can use CampusConnect */}
       <section className="mx-auto mt-12 w-[90%] max-w-[1120px]">
         <h2 className="text-2xl font-bold text-[#24213f]">How it works</h2>
 
@@ -104,7 +101,6 @@ function Home() {
         </ol>
       </section>
 
-      {/* Encourage users to report found items */}
       <section className="mx-auto mt-12 mb-8 flex w-[90%] max-w-[1120px] flex-col items-start justify-between gap-4 rounded-3xl bg-[#30285e] px-6 py-8 md:flex-row md:items-center md:px-10">
         <div>
           <h2 className="text-xl font-bold text-white">
