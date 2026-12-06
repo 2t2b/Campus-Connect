@@ -13,6 +13,10 @@ import notificationRoutes from "./routes/notificationRoutes.js";
 
 const app = express();
 const isProduction = process.env.NODE_ENV === "production";
+const allowedOrigins = [
+  "https://campus-connect-si8k.onrender.com",
+  "http://localhost:5173",
+];
 
 // Allows the app to recognize the proxy when deployed.
 if (isProduction) {
@@ -25,7 +29,7 @@ app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 // Allows the frontend to communicate with the backend.
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true,
   })
 );
@@ -44,7 +48,7 @@ app.use(
     cookie: {
       httpOnly: true,
       secure: isProduction,
-      sameSite: "lax",
+      sameSite: "none",
       maxAge: 1000 * 60 * 60 * 2, // Session expires after 2 hours.
     },
   })
