@@ -245,7 +245,7 @@ function ItemDetail() {
             {claim.status === "pending" && (
               <p className="m-0">
                 An admin is checking your details. You can track this on{" "}
-                <Link to="/my" className="underline">
+                <Link to="/my" className="underline font-semibold">
                   My activity
                 </Link>
                 .
@@ -275,7 +275,7 @@ function ItemDetail() {
               item is returned.
             </p>
 
-            {claimError && <p className="alert-error">{claimError}</p>}
+            {claimError && <p className="alert-error font-semibold text-[15px]">{claimError}</p>}
 
             <textarea
               rows="4"
@@ -284,7 +284,7 @@ function ItemDetail() {
               onChange={(event) => setDetails(event.target.value)}
               aria-label="Identifying details"
               maxLength={2000}
-              className="input mb-3 w-full border border-gray-500 rounded-lg"
+              className="input mb-3 w-full border border-gray-500 rounded-lg px-2"
             />
 
             <button

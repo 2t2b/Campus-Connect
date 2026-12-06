@@ -98,7 +98,7 @@ function Browse() {
 
               <Link
                 to="/report?type=found"
-                className="btn btn-lost bg-[#A6192E] px-4 py-2 rounded-lg text-white hover:opacity-85 font-bold transition-all duration-200 hover:scale-105 active:scale-95"
+                className="btn btn-lost bg-[#A6192E] px-4 py-2 rounded-lg text-white hover:bg-[#861323] font-bold transition-all duration-200 hover:scale-105 active:scale-95"
               >
                 I found something
               </Link>
@@ -114,7 +114,7 @@ function Browse() {
 
               <button
                 onClick={openLogin}
-                className="btn btn-lost bg-[#A6192E] px-4 py-2 rounded-lg text-white hover:opacity-85 font-bold transition-all duration-200 hover:scale-105 active:scale-95"
+                className="btn btn-lost bg-[#A6192E] px-4 py-2 rounded-lg text-white hover:bg-[#861323] font-bold transition-all duration-200 hover:scale-105 active:scale-95"
               >
                 I found something
               </button>

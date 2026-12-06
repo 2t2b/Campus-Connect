@@ -1,3 +1,4 @@
+
 import express from "express";
 import { pool } from "../config/db.js";
 import { requireLogin, requireAdmin } from "../middleware/authMiddleware.js";
@@ -6,12 +7,13 @@ const router = express.Router();
 
 const SELECT_CLAIMS = `
   SELECT cl.*, i.title AS item_title, i.description AS item_description, i.photo_url,
-         i.date_occurred, i.status AS item_status, c.name AS category_name, l.name AS location_name,
+         i.date_occurred, i.status AS item_status, c.name AS category_name,
+         COALESCE(l.name, 'Unknown location') AS location_name,
          u.full_name AS claimant_name, u.email AS claimant_email, f.full_name AS finder_name
   FROM claims cl
   JOIN items i ON i.item_id = cl.item_id
   JOIN categories c ON c.category_id = i.category_id
-  JOIN locations l ON l.location_id = i.location_id
+  LEFT JOIN locations l ON l.location_id = i.location_id
   JOIN users u ON u.user_id = cl.claimant_id
   JOIN users f ON f.user_id = i.user_id`;
 
@@ -63,9 +65,9 @@ router.post("/", requireLogin, async (req, res) => {
   );
 
   await pool.query(
-  "INSERT INTO notifications (user_id, message) VALUES (?, ?)",
-  [item.user_id, `${me.full_name} submitted a claim for your item: ${item.title}`]
-);
+    "INSERT INTO notifications (user_id, message) VALUES (?, ?)",
+    [item.user_id, `${me.full_name} submitted a claim for your item: ${item.title}`]
+  );
 
   res.status(201).json({ success: true, message: "Claim submitted.", claim_id: result.insertId });
 });
@@ -113,13 +115,38 @@ router.patch("/:id", requireAdmin, async (req, res) => {
     return res.status(409).json({ success: false, message: "This claim has already been reviewed." });
   }
 
+  const [items] = await pool.query(
+    "SELECT title FROM items WHERE item_id = ?",
+    [claim.item_id]
+  );
+  const itemTitle = items[0]?.title || "your claimed item";
+
   await pool.query(
     "UPDATE claims SET status = ?, admin_note = ?, reviewed_by = ?, reviewed_at = NOW() WHERE claim_id = ?",
     [status, note || null, adminId, claim.claim_id]
   );
 
+  let message = "";
+
+  if (status === "approved") {
+    message = `Your claim for "${itemTitle}" has been approved. Please check your My Activity tab for updates.`;
+  } else {
+    message = `Your claim for "${itemTitle}" has been rejected. Please check your My Activity tab for more details.`;
+  }
+
+  await pool.query(
+    "INSERT INTO notifications (user_id, message) VALUES (?, ?)",
+    [claim.claimant_id, message]
+  );
+
   if (status === "approved") {
     await pool.query("UPDATE items SET status = 'claimed' WHERE item_id = ?", [claim.item_id]);
+
+    const [otherClaims] = await pool.query(
+      "SELECT claim_id, claimant_id FROM claims WHERE item_id = ? AND status = 'pending' AND claim_id <> ?",
+      [claim.item_id, claim.claim_id]
+    );
+
     await pool.query(
       `UPDATE claims
        SET status = 'rejected', admin_note = 'Another claim was approved for this item.',
@@ -127,6 +154,16 @@ router.patch("/:id", requireAdmin, async (req, res) => {
        WHERE item_id = ? AND status = 'pending' AND claim_id <> ?`,
       [adminId, claim.item_id, claim.claim_id]
     );
+
+    for (const other of otherClaims) {
+      await pool.query(
+        "INSERT INTO notifications (user_id, message) VALUES (?, ?)",
+        [
+          other.claimant_id,
+          `Your claim for "${itemTitle}" was rejected because another claim was approved. Please check your My Activity tab for more details.`
+        ]
+      );
+    }
   }
 
   res.json({ success: true, message: `Claim ${status}.` });

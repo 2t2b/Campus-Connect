@@ -16,7 +16,7 @@ router.post("/register", async (req, res) => {
   const full_name = String(req.body.full_name || "").trim();
   const email = String(req.body.email || "").trim().toLowerCase();
   const password = String(req.body.password || "");
-
+  
   // Checks if the submitted information is valid.
   const errors = {};
   if (full_name.length < 2 || full_name.length > 100) {
