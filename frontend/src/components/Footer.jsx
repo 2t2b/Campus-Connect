@@ -1,61 +1,31 @@
 import { Link } from "react-router-dom";
 
+const linkClass =
+  "text-xs text-[#F5EBEB] transition-colors hover:text-white hover:underline";
+
 function Footer() {
   return (
-    <footer className="bg-[#8B0000] text-white py-6">
-      <div className="w-[90%] max-w-[1120px] mx-auto">
-        <div className="flex gap-24">
-          <p className="text-sm text-[#F5EBEB mt-8">
-            &copy; 2026 CampusConnect. Helping lost things find their way back.
-          </p>
+    <footer className="bg-[#8B0000] py-4 text-white">
+      <div className="mx-auto flex w-[90%] max-w-[1120px] flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <p className="max-w-xs text-xs text-[#F5EBEB]">
+          &copy; 2026 CampusConnect. Helping lost things find their way back.
+        </p>
 
-          <div className="flex flex-col">
-            <p className="text-md font-medium mb-2">Quick Links</p>
-
-            <Link
-              to="/"
-              className="text-sm text-[#F5EBEB] hover:text-blue-400 transition-colors"
-            >
-              Home
-            </Link>
-
-            <Link
-              to="about"
-              className="text-sm text-[#F5EBEB] hover:text-blue-400 transition-colors"
-            >
-              About
-            </Link>
-
-            <Link
-              to="register"
-              className="text-sm text-[#F5EBEB] hover:text-blue-400 transition-colors"
-            >
-              Register
-            </Link>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 sm:gap-x-16">
+          <div className="flex flex-col gap-1">
+            <p className="text-sm font-medium">Quick Links</p>
+            <Link to="/" className={linkClass}>Home</Link>
+            <Link to="/about" className={linkClass}>About</Link>
+            <Link to="/register" className={linkClass}>Register</Link>
           </div>
-          <div className="mt-6 flex flex-col">
-            <Link
-              to="browse"
-              className="text-sm text-[#F5EBEB] hover:text-blue-400 transition-colors mt-2"
-            >
-              Browse
-            </Link>
 
-            <Link
-              to="/browse?type=lost"
-              className="text-sm text-[#F5EBEB] hover:text-blue-400 transition-colors"
-            >
-              Lost item
-            </Link>
-
-            <Link
-              to="/browse?type=found"
-              className="text-sm text-[#F5EBEB] hover:text-blue-400 transition-colors"
-            >
-              Found item
-            </Link>
+          <div className="flex flex-col gap-1">
+            <p className="text-sm font-medium">Browse</p>
+            <Link to="/browse" className={linkClass}>All items</Link>
+            <Link to="/browse?type=lost" className={linkClass}>Lost items</Link>
+            <Link to="/browse?type=found" className={linkClass}>Found items</Link>
           </div>
-        </div>
+        </nav>
       </div>
     </footer>
   );

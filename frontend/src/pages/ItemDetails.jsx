@@ -111,223 +111,235 @@ function ItemDetail() {
     rejected: "border-l-danger",
   };
 
-  return (
-    <article className="mx-auto grid w-[90%] max-w-[1120px] items-start gap-8 py-8 md:grid-cols-2">
-      <div className="flex items-start gap-3">
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          className="mt-2 whitespace-nowrap font-semibold text-teal-700 hover:underline"
-        >
-          ← Back
-        </button>
-        <div className="grid min-h-[220px] min-w-0 flex-1 place-items-center overflow-hidden rounded-xl bg-slate-200 text-gray-500">
+   return (
+    <div className="mx-auto w-[90%] max-w-[1120px] py-8">
+      <button
+        type="button"
+        onClick={() => navigate(-1)}
+        className="mb-4 font-semibold text-teal-700 hover:underline"
+      >
+        ← Back
+      </button>
+
+      <article className="grid items-start gap-8 md:grid-cols-2">
+        {/* Photo */}
+        <div className="grid aspect-[4/4] w-full place-items-center overflow-hidden rounded-2xl bg-slate-200 text-gray-500 md:sticky md:top-24">
           {item.photo_url ? (
             <img
               src={assetUrl(item.photo_url)}
               alt={item.title}
-              className="block w-full"
+              className="h-full w-full object-cover"
             />
           ) : (
-            <span w-full text-center>
-              No photo provided
-            </span>
+            <span className="text-center">No photo provided</span>
           )}
         </div>
-      </div>
 
-      <div>
-        <div className="mb-2 flex flex-wrap items-center gap-2">
-          <span
-            className="rounded-lg px-3 py-2 text-xs font-bold text-white"
-            style={{
-              backgroundColor: isLost ? "#dc2626" : "#16a34a",
-            }}
-          >
-            {isLost ? "Lost" : "Found"}
-          </span>
-          <StatusBadge status={item.status} />
-        </div>
-
-        <h1 className="mb-3 text-3xl font-bold md:text-4xl">{item.title}</h1>
-
-        <p className="max-w-[60ch] text-lg">{item.description}</p>
-
-        <div className="my-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="space-y-5 rounded-2xl bg-white p-6 shadow-sm md:p-8">
           <div>
-            <p className="text-sm text-gray-500">Category</p>
-            <p className="font-semibold">{item.category_name}</p>
-          </div>
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <span
+                className="rounded-lg px-3 py-1.5 text-xs font-bold text-white"
+                style={{ backgroundColor: isLost ? "#dc2626" : "#16a34a" }}
+              >
+                {isLost ? "Lost" : "Found"}
+              </span>
+              <StatusBadge status={item.status} />
+            </div>
 
-          <div>
-            <p className="text-sm text-gray-500">Location</p>
-            <p className="font-semibold">
-              {item.specific_location || item.location_name || "Not specified"}
+            <h1 className="text-2xl font-bold leading-tight text-[#24213f] md:text-3xl">
+              {item.title}
+            </h1>
+
+            <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-gray-700">
+              {item.description}
             </p>
           </div>
 
-          <div>
-            <p className="text-sm text-gray-500">
-              {isLost ? "Date lost" : "Date found"}
-            </p>
-            <p className="font-semibold">{formatDate(item.date_occurred)}</p>
-          </div>
+          {/* Info grid: labels sit tight above their values */}
+          <dl className="grid grid-cols-1 gap-x-8 gap-y-4 border-y border-gray-100 py-5 sm:grid-cols-2">
+            <div>
+              <dt className="text-sm text-gray-500">Category</dt>
+              <dd className="mt-0.5 font-semibold">{item.category_name}</dd>
+            </div>
 
-          <div>
-            <p className="text-sm text-gray-500">Posted by</p>
-            <p className="font-semibold">{item.reporter_name}</p>
-          </div>
-        </div>
+            <div>
+              <dt className="text-sm text-gray-500">Location</dt>
+              <dd className="mt-0.5 font-semibold">
+                {item.specific_location || item.location_name || "Not specified"}
+              </dd>
+            </div>
 
-        {error && <p className="alert-error">{error}</p>}
+            <div>
+              <dt className="text-sm text-gray-500">
+                {isLost ? "Date lost" : "Date found"}
+              </dt>
+              <dd className="mt-0.5 font-semibold">
+                {formatDate(item.date_occurred)}
+              </dd>
+            </div>
 
-        {isLost && item.status === "open" && !isOwner && (
-          <div className="mb-4 rounded-lg border border-line border-l-[5px] border-l-ink bg-white p-4">
-            {user ? (
-              <>
-                <strong>Did you find this?</strong> Contact the owner at{" "}
-                <a
-                  href={`mailto:${item.reporter_email}`}
-                  className="underline font-semibold"
-                >
-                  {item.reporter_email}
-                </a>
-                .
-                <div>
-                  <Link
-                    to={`/report?type=found&lost_item_id=${item.item_id}`}
-                    className="inline-block mt-3 rounded-lg bg-green-900 px-4 py-2 font-semibold text-white hover:opacity-85"
+            <div>
+              <dt className="text-sm text-gray-500">Posted by</dt>
+              <dd className="mt-0.5 font-semibold">{item.reporter_name}</dd>
+            </div>
+          </dl>
+
+          {error && <p className="alert-error">{error}</p>}
+
+          {isLost && item.status === "open" && !isOwner && (
+            <div className="rounded-lg border border-line border-l-[5px] border-l-ink bg-slate-50 p-4 leading-relaxed">
+              {user ? (
+                <>
+                  <strong>Did you find this?</strong> Contact the owner at{" "}
+                  <a
+                    href={`mailto:${item.reporter_email}`}
+                    className="font-semibold underline"
                   >
-                    Report Found Item
+                    {item.reporter_email}
+                  </a>
+                  .
+                  <div>
+                    <Link
+                      to={`/report?type=found&lost_item_id=${item.item_id}`}
+                      className="mt-3 inline-block rounded-lg bg-green-900 px-4 py-2 font-semibold text-white hover:opacity-85"
+                    >
+                      Report Found Item
+                    </Link>
+                  </div>
+                </>
+              ) : (
+                <>
+                  Did you find this?{" "}
+                  <button
+                    type="button"
+                    onClick={openLogin}
+                    className="font-semibold underline"
+                  >
+                    Log in
+                  </button>{" "}
+                  to see how to contact the owner.
+                </>
+              )}
+            </div>
+          )}
+
+          {!isLost && item.status === "open" && !user && (
+            <div className="rounded-lg border border-line border-l-[5px] border-l-ink bg-slate-50 p-4 leading-relaxed">
+              Is this yours?{" "}
+              <button
+                type="button"
+                onClick={openLogin}
+                className="font-semibold underline"
+              >
+                Log in
+              </button>{" "}
+              to submit a claim.
+            </div>
+          )}
+
+          {claim && (
+            <div
+              className={`rounded-lg border border-line border-l-[5px] bg-slate-50 p-4 leading-relaxed ${
+                claimBorder[claim.status]
+              }`}
+            >
+              <p className="mb-2 flex flex-wrap items-center gap-2 font-bold">
+                Your claim: <StatusBadge status={claim.status} />
+              </p>
+
+              {claim.status === "pending" && (
+                <p>
+                  An admin is checking your details. You can track this on{" "}
+                  <Link to="/my" className="font-semibold underline">
+                    My activity
                   </Link>
-                </div>
-              </>
-            ) : (
-              <>
-                Did you find this?{" "}
+                  .
+                </p>
+              )}
+
+              {claim.status === "approved" && (
+                <p>Your claim was approved. {claim.admin_note}</p>
+              )}
+
+              {claim.status === "rejected" && (
+                <p>Your claim was rejected. {claim.admin_note}</p>
+              )}
+            </div>
+          )}
+
+          {canClaim && (
+            <form
+              onSubmit={handleClaim}
+              className="space-y-3 rounded-xl border border-line bg-slate-50 p-4"
+            >
+              <div>
+                <h2 className="text-xl font-bold">Claim this item</h2>
+                <p className="mt-1 text-sm leading-relaxed text-gray-500">
+                  Describe details only the owner would know, such as marks,
+                  contents, or serial numbers. An admin will check them before
+                  the item is returned.
+                </p>
+              </div>
+
+              {claimError && (
+                <p className="alert-error text-[15px] font-semibold">
+                  {claimError}
+                </p>
+              )}
+
+              <textarea
+                rows="4"
+                required
+                value={details}
+                onChange={(event) => setDetails(event.target.value)}
+                aria-label="Identifying details"
+                maxLength={2000}
+                className="input w-full rounded-lg border border-gray-400 px-3 py-2"
+              />
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="btn rounded-lg bg-[#30285e] px-4 py-2 text-white hover:opacity-85"
+              >
+                {submitting ? "Sending..." : "Submit claim"}
+              </button>
+            </form>
+          )}
+
+          {canManage && (
+            <div className="flex flex-wrap gap-3">
+              {item.status === "closed" ? (
                 <button
                   type="button"
-                  onClick={openLogin}
-                  className="font-semibold underline"
+                  onClick={() => handleStatus("open")}
+                  className="btn rounded-lg border border-black px-4 py-2 font-bold hover:opacity-85"
                 >
-                  Log in
-                </button>{" "}
-                to see how to contact the owner.
-              </>
-            )}
-          </div>
-        )}
+                  Reopen
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => handleStatus("closed")}
+                  className="btn rounded-lg border border-black px-4 py-2 font-bold hover:opacity-85"
+                >
+                  Mark as closed
+                </button>
+              )}
 
-        {!isLost && item.status === "open" && !user && (
-          <div className="mb-4 rounded-lg border border-line border-l-[5px] border-l-ink bg-white p-4">
-            Is this yours?{" "}
-            <button
-              type="button"
-              onClick={openLogin}
-              className="font-semibold underline"
-            >
-              Log in
-            </button>{" "}
-            to submit a claim.
-          </div>
-        )}
-
-        {claim && (
-          <div
-            className={`mb-4 rounded-lg border border-line border-l-[5px] bg-white p-4 ${
-              claimBorder[claim.status]
-            }`}
-          >
-            <p className="mb-1 font-bold">
-              Your claim: <StatusBadge status={claim.status} />
-            </p>
-
-            {claim.status === "pending" && (
-              <p className="m-0">
-                An admin is checking your details. You can track this on{" "}
-                <Link to="/my" className="underline font-semibold">
-                  My activity
-                </Link>
-                .
-              </p>
-            )}
-
-            {claim.status === "approved" && (
-              <p className="m-0">Your claim was approved. {claim.admin_note}</p>
-            )}
-
-            {claim.status === "rejected" && (
-              <p className="m-0">Your claim was rejected. {claim.admin_note}</p>
-            )}
-          </div>
-        )}
-
-        {canClaim && (
-          <form
-            onSubmit={handleClaim}
-            className="mb-4 rounded-xl border border-line bg-white p-4"
-          >
-            <h2 className="mb-1 text-xl font-bold">Claim this item</h2>
-
-            <p className="mb-3 text-sm text-gray-500">
-              Describe details only the owner would know, such as marks,
-              contents, or serial numbers. An admin will check them before the
-              item is returned.
-            </p>
-
-            {claimError && <p className="alert-error font-semibold text-[15px]">{claimError}</p>}
-
-            <textarea
-              rows="4"
-              required
-              value={details}
-              onChange={(event) => setDetails(event.target.value)}
-              aria-label="Identifying details"
-              maxLength={2000}
-              className="input mb-3 w-full border border-gray-500 rounded-lg px-2"
-            />
-
-            <button
-              type="submit"
-              disabled={submitting}
-              className="btn bg-[#30285e] text-white rounded-lg py-2 px-2 hover:opacity-85"
-            >
-              {submitting ? "Sending..." : "Submit claim"}
-            </button>
-          </form>
-        )}
-
-        {canManage && (
-          <div className="mt-4 flex flex-wrap gap-3">
-            {item.status === "closed" ? (
               <button
                 type="button"
-                onClick={() => handleStatus("open")}
-                className="btn border border-black rounded-lg py-2 px-2 font-bold hover:opacity-85"
+                onClick={handleDelete}
+                className="btn rounded-lg bg-[#A6192E] px-4 py-2 text-white hover:opacity-85"
               >
-                Reopen
+                Delete report
               </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => handleStatus("closed")}
-                className="btn border border-black rounded-lg py-2 px-2 font-bold hover:opacity-85"
-              >
-                Mark as closed
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={handleDelete}
-              className="btn bg-[#A6192E] text-white rounded-lg w-[110px] py-2 hover:opacity-85"
-            >
-              Delete report
-            </button>
-          </div>
-        )}
-      </div>
-    </article>
+            </div>
+          )}
+        </div>
+      </article>
+    </div>
   );
 }
 
