@@ -51,6 +51,18 @@ export const api = {
   logout: () => request("/api/auth/logout", { method: "POST" }),
   getCurrentUser: () => request("/api/auth/me"),
 
+    updateProfile: (full_name) =>
+    request("/api/auth/profile", {
+      method: "PATCH",
+      body: JSON.stringify({ full_name }),
+    }),
+
+  changePassword: (current_password, new_password) =>
+    request("/api/auth/password", {
+      method: "PATCH",
+      body: JSON.stringify({ current_password, new_password }),
+    }),
+
   getItems(filters = {}) {
     const params = new URLSearchParams();
 

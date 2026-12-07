@@ -32,6 +32,10 @@ export function AuthProvider({ children }) {
     setUser(result.user);
   };
 
+  const updateUser = (updatedUser) => {
+  setUser(updatedUser);
+};
+
   const logout = async () => {
     await api.logout();
     setUser(null);
@@ -43,6 +47,7 @@ export function AuthProvider({ children }) {
     login,
     register,
     logout,
+    updateUser,
     loginOpen,
     openLogin: () => setLoginOpen(true),
     closeLogin: () => setLoginOpen(false),

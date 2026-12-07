@@ -11,6 +11,7 @@ import Admin from "./pages/Admin";
 import Register from "./pages/Register";
 import NotFoundPage from "./pages/NotFoundPage";
 import { useAuth } from "./context/AuthContext";
+import ProfileSettings from "./pages/ProfileSetting";
 
 function ProtectedRoute({ children, adminOnly }) {
     const { user, loading } = useAuth();
@@ -46,6 +47,14 @@ function App() {
                     <Route path="/my" element={<ProtectedRoute><MyActivity /></ProtectedRoute>} />
                     <Route path="/admin" element={<ProtectedRoute adminOnly><Admin /></ProtectedRoute>} />
                     <Route path="*" element={<NotFoundPage />} />
+                    <Route
+    path="/settings"
+    element={
+        <ProtectedRoute>
+            <ProfileSettings />
+        </ProtectedRoute>
+    }
+/>
                 </Routes>
             </main>
             <Footer />
