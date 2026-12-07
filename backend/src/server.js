@@ -1,10 +1,7 @@
-app.use(
-  cors({
-    origin: [
-      "https://campus-connect-si8k.onrender.com",
-      "https://reasonable-flexibility-production-ae5da809.up.railway.app",
-      "http://localhost:5173",
-    ],
-    credentials: true,
-  })
-);
+import app from "./app.js";
+
+const port = process.env.PORT || 5000;
+
+app.listen(port, () => {
+  console.log(`CampusConnect server running at http://localhost:${port}`);
+});

@@ -15,6 +15,7 @@ const app = express();
 const isProduction = process.env.NODE_ENV === "production";
 const allowedOrigins = [
   "https://campus-connect-si8k.onrender.com",
+  "https://reasonable-flexibility-production-ae5da809.up.railway.app",
   "http://localhost:5173",
 ];
 
