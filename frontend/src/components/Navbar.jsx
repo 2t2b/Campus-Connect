@@ -33,10 +33,9 @@ function Navbar() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `block rounded-lg px-4 py-3 text-sm font-medium transition-colors duration-200 md:rounded-full ${
-      isActive
-        ? "bg-white/20 text-white"
-        : "text-white/90 hover:bg-white/10 hover:text-white"
+    `block rounded-lg px-4 py-3 text-sm font-medium transition-colors duration-200 md:rounded-full ${isActive
+      ? "bg-white/20 text-white"
+      : "text-white/90 hover:bg-white/10 hover:text-white"
     }`;
 
   const userInitial = user?.full_name?.charAt(0).toUpperCase() || "U";
@@ -100,10 +99,9 @@ function Navbar() {
                         to="/my"
                         onClick={closeMenu}
                         className={({ isActive }) =>
-                          `block px-4 py-3 text-sm font-medium transition-colors ${
-                            isActive
-                              ? "bg-red-50 text-[#8B0000]"
-                              : "text-gray-700 hover:bg-gray-100"
+                          `block px-4 py-3 text-sm font-medium transition-colors ${isActive
+                            ? "bg-red-50 text-[#8B0000]"
+                            : "text-gray-700 hover:bg-gray-100"
                           }`
                         }
                       >
@@ -114,10 +112,9 @@ function Navbar() {
                         to="/settings"
                         onClick={closeMenu}
                         className={({ isActive }) =>
-                          `block px-4 py-3 text-sm font-medium transition-colors ${
-                            isActive
-                              ? "bg-red-50 text-[#8B0000]"
-                              : "text-gray-700 hover:bg-gray-100"
+                          `block px-4 py-3 text-sm font-medium transition-colors ${isActive
+                            ? "bg-red-50 text-[#8B0000]"
+                            : "text-gray-700 hover:bg-gray-100"
                           }`
                         }
                       >
@@ -176,9 +173,8 @@ function Navbar() {
 
             {/* Navigation Links */}
             <ul
-              className={`${
-                menuOpen ? "flex" : "hidden"
-              } order-3 mt-3 w-full list-none flex-col gap-1 border-t border-white/20 p-0 pt-3 md:order-2 md:mt-0 md:flex md:w-auto md:flex-row md:items-center md:justify-center md:border-0 md:pt-0`}
+              className={`${menuOpen ? "flex" : "hidden"
+                } order-3 mt-3 w-full list-none flex-col gap-1 border-t border-white/20 p-0 pt-3 md:order-2 md:mt-0 md:flex md:w-auto md:flex-row md:items-center md:justify-center md:border-0 md:pt-0`}
             >
               <li>
                 <NavLink to="/" end onClick={closeMenu} className={navLinkClass}>

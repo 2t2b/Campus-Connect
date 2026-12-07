@@ -32,7 +32,7 @@ app.use(
   cors({
     origin: allowedOrigins,
     credentials: true,
-  })
+  }),
 );
 
 // Allows the backend to read JSON data from requests.
@@ -52,7 +52,7 @@ app.use(
       sameSite: isProduction ? "none" : "lax",
       maxAge: 1000 * 60 * 60 * 2, // Session expires after 2 hours.
     },
-  })
+  }),
 );
 
 // Makes uploaded photos accessible through the /uploads URL.
@@ -80,7 +80,9 @@ app.use((req, res) => {
 app.use((error, req, res, next) => {
   // Handles photo uploads that exceed the 5 MB limit.
   if (error.code === "LIMIT_FILE_SIZE") {
-    return res.status(400).json({ success: false, message: "Photo must be 5 MB or smaller." });
+    return res
+      .status(400)
+      .json({ success: false, message: "Photo must be 5 MB or smaller." });
   }
 
   // Handles invalid input or upload errors.
@@ -90,7 +92,12 @@ app.use((error, req, res, next) => {
 
   // Handles database errors caused by invalid category or location references.
   if (error.errno === 1452) {
-    return res.status(400).json({ success: false, message: "The selected category or location does not exist." });
+    return res
+      .status(400)
+      .json({
+        success: false,
+        message: "The selected category or location does not exist.",
+      });
   }
 
   // Logs unexpected errors and sends a general error message.

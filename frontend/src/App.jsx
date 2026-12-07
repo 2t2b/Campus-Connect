@@ -39,7 +39,7 @@ function App() {
                 <Routes>
                     <Route path="/about" element={<About />} />
                     <Route path="/" element={<Home />} />
-                    <Route path="/browse" element={<Browse/>} />
+                    <Route path="/browse" element={<Browse />} />
                     <Route path="/items/:id" element={<ItemDetail />} />
                     <Route path="/register" element={<Register />} />
                     <Route path="/report" element={<ProtectedRoute><ReportItem /></ProtectedRoute>} />
@@ -47,14 +47,7 @@ function App() {
                     <Route path="/my" element={<ProtectedRoute><MyActivity /></ProtectedRoute>} />
                     <Route path="/admin" element={<ProtectedRoute adminOnly><Admin /></ProtectedRoute>} />
                     <Route path="*" element={<NotFoundPage />} />
-                    <Route
-    path="/settings"
-    element={
-        <ProtectedRoute>
-            <ProfileSettings />
-        </ProtectedRoute>
-    }
-/>
+                    <Route path="/settings" element={ <ProtectedRoute><ProfileSettings /></ProtectedRoute> }/>
                 </Routes>
             </main>
             <Footer />

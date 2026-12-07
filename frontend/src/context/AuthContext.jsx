@@ -33,8 +33,8 @@ export function AuthProvider({ children }) {
   };
 
   const updateUser = (updatedUser) => {
-  setUser(updatedUser);
-};
+    setUser(updatedUser);
+  };
 
   const logout = async () => {
     await api.logout();

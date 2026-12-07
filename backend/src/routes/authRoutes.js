@@ -1,4 +1,3 @@
-
 import express from "express";
 import bcrypt from "bcryptjs";
 import { pool } from "../config/db.js";
@@ -14,7 +13,9 @@ function isEmail(value) {
 // Registers a new user.
 router.post("/register", async (req, res) => {
   const full_name = String(req.body.full_name || "").trim();
-  const email = String(req.body.email || "").trim().toLowerCase();
+  const email = String(req.body.email || "")
+    .trim()
+    .toLowerCase();
   const password = String(req.body.password || "");
 
   const errors = {};
@@ -41,7 +42,7 @@ router.post("/register", async (req, res) => {
 
   const [existing] = await pool.query(
     "SELECT user_id FROM users WHERE email = ?",
-    [email]
+    [email],
   );
 
   if (existing.length > 0) {
@@ -55,7 +56,7 @@ router.post("/register", async (req, res) => {
 
   const [result] = await pool.query(
     "INSERT INTO users (full_name, email, password_hash) VALUES (?, ?, ?)",
-    [full_name, email, hash]
+    [full_name, email, hash],
   );
 
   const user = {
@@ -76,7 +77,9 @@ router.post("/register", async (req, res) => {
 
 // Logs in an existing user.
 router.post("/login", async (req, res) => {
-  const email = String(req.body.email || "").trim().toLowerCase();
+  const email = String(req.body.email || "")
+    .trim()
+    .toLowerCase();
   const password = String(req.body.password || "");
 
   if (!email || !password || password.length > 200) {
@@ -86,10 +89,9 @@ router.post("/login", async (req, res) => {
     });
   }
 
-  const [rows] = await pool.query(
-    "SELECT * FROM users WHERE email = ?",
-    [email]
-  );
+  const [rows] = await pool.query("SELECT * FROM users WHERE email = ?", [
+    email,
+  ]);
 
   const found = rows[0];
 
@@ -135,10 +137,10 @@ router.patch("/profile", requireLogin, async (req, res) => {
     });
   }
 
-  await pool.query(
-    "UPDATE users SET full_name = ? WHERE user_id = ?",
-    [full_name, req.session.user.id]
-  );
+  await pool.query("UPDATE users SET full_name = ? WHERE user_id = ?", [
+    full_name,
+    req.session.user.id,
+  ]);
 
   req.session.user.full_name = full_name;
 
@@ -170,7 +172,7 @@ router.patch("/password", requireLogin, async (req, res) => {
 
   const [rows] = await pool.query(
     "SELECT password_hash FROM users WHERE user_id = ?",
-    [req.session.user.id]
+    [req.session.user.id],
   );
 
   if (!rows.length) {
@@ -180,10 +182,7 @@ router.patch("/password", requireLogin, async (req, res) => {
     });
   }
 
-  const valid = await bcrypt.compare(
-    current_password,
-    rows[0].password_hash
-  );
+  const valid = await bcrypt.compare(current_password, rows[0].password_hash);
 
   if (!valid) {
     return res.status(401).json({
@@ -194,10 +193,10 @@ router.patch("/password", requireLogin, async (req, res) => {
 
   const hash = await bcrypt.hash(new_password, 10);
 
-  await pool.query(
-    "UPDATE users SET password_hash = ? WHERE user_id = ?",
-    [hash, req.session.user.id]
-  );
+  await pool.query("UPDATE users SET password_hash = ? WHERE user_id = ?", [
+    hash,
+    req.session.user.id,
+  ]);
 
   res.json({
     success: true,

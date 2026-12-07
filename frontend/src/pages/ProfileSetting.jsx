@@ -1,11 +1,12 @@
-
 import { useState } from "react";
 import { api } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
 
 function ProfileSettings() {
+  // Gets the logged-in user and function for updating user information.
   const { user, updateUser } = useAuth();
 
+  // Stores the form values and loading states.
   const [fullName, setFullName] = useState(user?.full_name || "");
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -13,11 +14,13 @@ function ProfileSettings() {
   const [loadingName, setLoadingName] = useState(false);
   const [loadingPassword, setLoadingPassword] = useState(false);
 
+  // Stores success and error messages.
   const [nameMessage, setNameMessage] = useState("");
   const [passwordMessage, setPasswordMessage] = useState("");
   const [nameError, setNameError] = useState("");
   const [passwordError, setPasswordError] = useState("");
 
+  // Updates the user's full name.
   const handleNameSubmit = async (e) => {
     e.preventDefault();
     setNameMessage("");
@@ -36,6 +39,7 @@ function ProfileSettings() {
     }
   };
 
+  // Changes the user's password after verifying the current password.
   const handlePasswordSubmit = async (e) => {
     e.preventDefault();
     setPasswordMessage("");
@@ -50,6 +54,8 @@ function ProfileSettings() {
       );
 
       setPasswordMessage(result.message);
+
+      // Clears the password fields after a successful update.
       setCurrentPassword("");
       setNewPassword("");
     } catch (err) {
@@ -61,6 +67,7 @@ function ProfileSettings() {
 
   return (
     <section className="mx-auto w-[90%] max-w-[1120px] py-8">
+      {/* Page heading and description */}
       <h1 className="text-3xl font-bold text-[#24213f] md:text-4xl">
         Profile Settings
       </h1>
@@ -75,11 +82,13 @@ function ProfileSettings() {
           Account Information
         </h2>
 
+        {/* Displays the user's registered email address */}
         <p className="text-sm text-gray-500">Email address</p>
         <p className="font-medium text-[#24213f]">
           {user?.email}
         </p>
 
+        {/* Form for updating the user's full name */}
         <form onSubmit={handleNameSubmit} className="mt-5 space-y-3">
           <label
             htmlFor="fullName"
@@ -99,6 +108,7 @@ function ProfileSettings() {
             className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#5944B5] focus:ring-1 focus:ring-[#5944B5]"
           />
 
+          {/* Displays name update errors or success messages */}
           {nameError && (
             <p className="text-sm text-[#A6192E]">{nameError}</p>
           )}
@@ -107,6 +117,7 @@ function ProfileSettings() {
             <p className="text-sm text-green-700">{nameMessage}</p>
           )}
 
+          {/* Saves the updated full name */}
           <button
             type="submit"
             disabled={loadingName}
@@ -123,6 +134,7 @@ function ProfileSettings() {
           Change Password
         </h2>
 
+        {/* Form for changing the user's password */}
         <form onSubmit={handlePasswordSubmit} className="space-y-4">
           <div>
             <label
@@ -161,11 +173,13 @@ function ProfileSettings() {
               className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#5944B5] focus:ring-1 focus:ring-[#5944B5]"
             />
 
+            {/* Displays the minimum password requirement */}
             <p className="mt-1 text-xs text-gray-500">
               Password must be at least 6 characters.
             </p>
           </div>
 
+          {/* Displays password update errors or success messages */}
           {passwordError && (
             <p className="text-sm text-[#A6192E]">{passwordError}</p>
           )}
@@ -174,6 +188,7 @@ function ProfileSettings() {
             <p className="text-sm text-green-700">{passwordMessage}</p>
           )}
 
+          {/* Submits the new password */}
           <button
             type="submit"
             disabled={loadingPassword}

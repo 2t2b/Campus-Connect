@@ -1,4 +1,6 @@
-const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+const API_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
 
 async function request(endpoint, options = {}) {
   const isFormData = options.body instanceof FormData;
@@ -51,7 +53,7 @@ export const api = {
   logout: () => request("/api/auth/logout", { method: "POST" }),
   getCurrentUser: () => request("/api/auth/me"),
 
-    updateProfile: (full_name) =>
+  updateProfile: (full_name) =>
     request("/api/auth/profile", {
       method: "PATCH",
       body: JSON.stringify({ full_name }),
